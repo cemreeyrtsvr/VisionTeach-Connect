@@ -8,12 +8,13 @@
 
 Okul uygulamaları gören ve rahat okuyan veliler için yapılıyor. Görme engelli bir veli çocuğunun ödevini kontrol edemiyor, öğretmenin duyurusunu okuyamıyor. Disleksili bir veli uzun metinlerde zorlanıyor. VisionTeach Connect bu velileri sürece eşit olarak katıyor:
 
-- **Kulaklıktaki fısıltı:** Veli ödevi çocukla birlikte kontrol eder. Önce çocuğun cevabı kaydedilir. Ardından doğru cevap yalnızca velinin kulağına (ekran okuyucu ya da uygulama sesi + kulaklık) söylenir; çocuk ekranda cevabı görmez. Her soru bir kez açılır. Öğretmen isterse yalnızca ipucu verilir.
+- **Kulaklıktaki fısıltı:** Veli ödevi çocukla birlikte kontrol eder. Önce çocuğun cevabı kaydedilir. Ardından doğru cevap yalnızca velinin kulağına (uygulamanın sesi + kulaklık; ses çalınamazsa ekran okuyucu) söylenir; sesli modda cevap ekrana kendiliğinden yazılmaz. Her soru bir kez açılır. Öğretmen isterse yalnızca ipucu verilir.
 - **Yapay zekâ ödevi okur:** Öğretmen ya da veli ödevin fotoğrafını veya PDF'ini yükler. Claude soruları ve cevap anahtarını çıkarır; öğretmen düzeltebilir. OCR kullanılmaz.
 - **Haftalık döngü:** Ödev → yapay zekânın önerdiği, görme ya da uzun okuma gerektirmeyen ev etkinlikleri → **öğretmen onaylar** → veli çocukla yapar → "Nasıl geçti?" notu.
 - **Braille:** "Gizli şifre" Braille oyunu ve her ödevi "Braille'e gönder" (BRF/TXT/HTML, Türkçe Braille çevirici).
 - **Disleksi erken uyarısı:** Birlikte okumada okuma hızı ve harf karıştırmaları (b↔d gibi) ölçülür. Kalıcı bir örüntü varsa öğretmene ve veliye **tanı koymayan** bir uyarı gösterilir.
 - **Kolay okuma modu:** Sade metin (yapay zekâ ile sadeleştirme), disleksi dostu yazı tipleri, krem zemin, kelime vurgulu sesli okuma.
+- **Konuşarak Git:** Veli ve öğrenci panelinin her sayfasında bir mikrofon düğmesi bulunur. Sayfanın adı söylenir ("ödevler", "mesajlar", "geri") ve uygulama oraya gider. Kısayol: **Alt+K** (Mac'te Option+K). Öğretmen panelinde yoktur; konuşma tanıma desteklemeyen tarayıcıda düğme gizlenir.
 - **Diğer:** Eksik ödev alarmı (bildirim), "Bunu okuyamadım" düğmesi (öğretmene düşer), sesli mesaj ve toplantı isteği, yaklaşık 3 dakikalık sesli tanıtım, kamera yönlendirmesi ("biraz sola", "daha aydınlık"), QR ile çocuk cihazı bağlama, çocuk modundan PIN ya da parmak izi ile çıkış, öğretmen için etki ekranı.
 
 ### Roller ve sayfalar
@@ -21,13 +22,13 @@ Okul uygulamaları gören ve rahat okuyan veliler için yapılıyor. Görme enge
 | Rol | Giriş | Sayfalar |
 |---|---|---|
 | **Veli** | Telefon + SMS kodu, sonra PIN. İlk girişte kurulum: çocuk ekle (davet kodu) → mod (sesli / kolay okuma) → PIN → tanıtım | Bugün, Ödevler, Ödevi kontrol et, Birlikte (etkinlikler, birlikte okuma, Braille oyunu), Mesajlar, Diğer (Takvim, Çocuğum, Belge okut, Ayarlar) |
-| **Öğretmen** | E-posta + şifre (kayıt olabilir) | Sınıfım (öğrenciler, davet kodları), Paylaş (ödev/duyuru/etkinlik + cevap anahtarı), Haftanın konusu (etkinlik onayı), Mesajlar, Haftalık özet (okuma işaretleri), Etki |
+| **Öğretmen** | E-posta + şifre (kayıt olabilir) | Sınıfım (öğrenciler; davet kodunu "Kopyala" ya da "Paylaş" ile hazır mesaj olarak gönderme), Paylaş (ödev/duyuru/etkinlik + cevap anahtarı), Haftanın konusu (etkinlik onayı), Mesajlar, Haftalık özet (okuma işaretleri), Etki |
 | **Öğrenci** | Velinin cihazında "çocuk modu" ya da QR bağlantısı (`/join/<token>`) | Ödevlerim ("Bitirdim"), Oyunlar, Yıldızlarım, Çıkış (veli PIN'i / parmak izi) |
 
 ### Asla bozulmaması gereken kurallar
 
 1. **Öğrenci cevap anahtarını ve kitap sorularını hiçbir yoldan görmez:** ekranda, ağ yanıtında ya da önbellekte bulunmaz. Öğrenci oturumu anahtar içeren uçlara erişemez.
-2. **Doğru cevap yalnızca fısıltıyla verilir:** `useWhisper`, `aria-live=assertive`. Sesli modda ekrana yazılmaz, toast'a düşmez. Önce çocuğun cevabı kaydedilir, soru **bir kez** açılır (ikinci açılış 409).
+2. **Doğru cevap yalnızca fısıltıyla verilir:** `useWhisper`. Sesli modda ekrana kendiliğinden yazılmaz, toast'a düşmez; tek istisna, ses çalınamadığında çıkan ve cevabı ancak veli "Göster"e basınca açan karttır. Kolay okuma modunda sonuç ekranda da gösterilir. Önce çocuğun cevabı kaydedilir, soru **bir kez** açılır (ikinci açılış 409).
 3. **Etkinlikler öğretmen onayı olmadan veliye gösterilmez.**
 4. **Veli mesajı gönderilmeden önce okunup onaylanır.**
 5. **Erişilebilirlik:** WCAG 2.2 AA, tam klavye ve ekran okuyucu desteği, tek elle kullanım, 48 px dokunma hedefi, renk tek başına anlam taşımaz. axe taraması 0 ihlal olmalı.
@@ -65,6 +66,21 @@ SMS_DEMO=1 npm start            # http://localhost:3000
 
 Geliştirme: bir terminalde `SMS_DEMO=1 npm start`, diğerinde `npm --prefix web run dev` (http://localhost:5173; `/api` ve `/uploads` 3000'e yönlendirilir, `API_URL` ile değişir).
 
+### Telefondan deneme (Docker + cloudflared)
+
+Mikrofon, kamera, bildirim ve parmak izi telefonda yalnızca https ile çalışır. [Cloudflare Quick Tunnel](https://developers.cloudflare.com/tunnel/get-started/quick-tunnels/), bilgisayarınızdaki uygulamaya hesap açmadan geçici bir https adresi verir:
+
+```bash
+docker compose up -d --build                      # uygulama: http://localhost:3000
+brew install cloudflared                          # Mac; diğer sistemler için Cloudflare belgelerine bakın
+cloudflared tunnel --url http://localhost:3000
+```
+
+Terminalde çıkan `https://….trycloudflare.com` adresini telefonda açın. Başka port kullandıysanız komuttaki 3000'i değiştirin.
+
+- Adres, komut çalıştığı sürece geçerlidir ve her seferinde değişir. Kapatmak için Ctrl+C.
+- **Adresi bilen herkes uygulamaya girebilir.** Demo hesaplarının şifreleri bu dosyada yazılıdır ve `SMS_DEMO=1` iken SMS kodu ekranda görünür. Gerçek öğrenci verisiyle kullanmayın, denemeniz bitince tüneli kapatın.
+
 ### Doğrulama
 
 Kurulumdan sonra şunlar beklenen sonucu vermeli:
@@ -88,7 +104,7 @@ Tarayıcıda http://localhost:3000 → "Öğretmen girişi" → `demo@okul.com` 
 | Yapay zekâ işlemlerinde "Yapay zekâ ayarlı değil" | `.env` içinde `ANTHROPIC_API_KEY` yok. Anahtar olmadan uygulamanın geri kalanı çalışır. |
 | Port 3000 dolu | `PORT=8080 docker compose up -d --build` |
 | `node:sqlite` bulunamadı | Node sürümü eski; 24+ kurun. |
-| Mikrofon, kamera, bildirim ya da parmak izi çalışmıyor | Tarayıcılar bunları yalnızca **https** ya da **localhost** üzerinde açar. Başka cihazdan denerken https arkasında yayınlayın ve `WEBAUTHN_RP_ID` / `WEBAUTHN_ORIGIN` değerlerini ayarlayın. |
+| Mikrofon, kamera, bildirim ya da parmak izi çalışmıyor | Tarayıcılar bunları yalnızca **https** ya da **localhost** üzerinde açar. Telefondan denemek için [cloudflared adımlarını](#telefondan-deneme-docker--cloudflared) izleyin. Parmak izi kendi vekil sunucunuzun arkasında çalışmazsa `WEBAUTHN_RP_ID` / `WEBAUTHN_ORIGIN` değerlerini ayarlayın. |
 
 ## Proje yapısı
 
@@ -160,7 +176,7 @@ Tarayıcı: Playwright'ın Chromium'u, yoksa kurulu Microsoft Edge; başka bir C
 
 - **Görüntü/PDF → Claude (vision).** OCR yok: el yazısı ve silik yazıda OCR yanılıyor. Fotoğraflar telefonda 1568 piksele küçültülüp gönderilir, cevap anahtarı ödev başına **bir kez** çıkarılıp saklanır, sadeleştirmeler önbelleğe alınır.
 - **Sesli okuma → ekran okuyucu (TalkBack/VoiceOver/NVDA).** Ücretli TTS yok. Metinler `aria-live` alanlarıyla okunur. Ekran okuyucu kullanmayanlar için tarayıcının ücretsiz sesi (Web Speech API) Ayarlar'dan açılabilir.
-- **"Fısıltı"**: Cevap, `aria-live=assertive` ile yalnızca ekran okuyucuya (kulaklığa) gider. Sesli modda ekranda görünmez. Cevap anahtarı öğrenci oturumuna hiçbir uçtan gönderilmez. Her soru bir kez açılır. Önce çocuğun cevabı kaydedilir, sonra doğru cevap ya da yalnızca ipucu döner.
+- **"Fısıltı"**: Sesli modda cevap, Ayarlar'daki uygulama sesi kapalı olsa bile tarayıcının sesiyle söylenir; ses hoparlörden de çıkabileceği için önce kulaklık takılması hatırlatılır. Ses çalınamazsa (destek yok, Türkçe ses yok, hata) cevap `aria-live=assertive` ile ekran okuyucuya gider (10 saniye sonra silinir) ve "Göster" düğmeli bir kart çıkar. Kolay okuma modunda sonuç ekranda gösterilir, uygulama sesi açıksa ayrıca okunur. Cevap anahtarı öğrenci oturumuna hiçbir uçtan gönderilmez. Her soru bir kez açılır. Önce çocuğun cevabı kaydedilir, sonra doğru cevap ya da yalnızca ipucu döner.
 - **Konuşarak yazma**: tarayıcının ücretsiz konuşma tanıma özelliği (Chrome/Android, Safari).
 - Node 24 + Express 5 + yerleşik `node:sqlite`.
 - **İstemci: React 19 + Vite + TypeScript** (`web/`), react-router, TanStack Query, react-aria-components (erişilebilir diyalog, sekme, menü, anahtar). Sayfa başına kod bölme, rota değişince başlığa odak, iki canlı bölge (duyuru ve fısıltı), Atkinson Hyperlegible ve Lexend yazı tipleri pakette (internet gerekmez). Kurallar ve bileşenler: [web/CONVENTIONS.md](web/CONVENTIONS.md).
