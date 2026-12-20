@@ -1,0 +1,6 @@
+.act { margin: 0 0 1rem; min-width: 0; }
+.act legend { font-weight: 700; padding: 0 .4rem; }
+.acts { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr)); margin-bottom: 1rem; }
+.head { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem; margin-bottom: .25rem; }
+.head h2 { margin: 0; }
+.form2 { display: grid; gap: 0 1rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); }

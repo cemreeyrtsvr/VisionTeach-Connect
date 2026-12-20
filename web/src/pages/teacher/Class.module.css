@@ -1,0 +1,11 @@
+.students { list-style: none; margin: 0 0 1rem; padding: 0; display: grid; gap: 1rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr)); }
+.student { margin: 0; }
+.name { display: flex; align-items: center; gap: .75rem; margin-bottom: .5rem; }
+.name h3 { margin: 0; font-size: 1.1rem; overflow-wrap: anywhere; }
+.avatar { font-size: 1.8rem; line-height: 1; }
+.invite { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; margin: .5rem 0; }
+.code { font-size: 1.25rem; letter-spacing: .12em; }
+.noteRow { display: flex; flex-wrap: wrap; align-items: flex-end; gap: .5rem; }
+.noteRow > :first-child { flex: 1 1 12rem; margin: 0; }
+.add { display: flex; flex-wrap: wrap; align-items: flex-end; gap: .5rem; }
+.add > :first-child { flex: 1 1 14rem; margin: 0; }

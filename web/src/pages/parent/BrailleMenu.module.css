@@ -1,0 +1,4 @@
+.root { display: contents; }
+.view { flex: 1 1 100%; margin-top: .5rem; }
+.pre { margin: 0 0 .5rem; padding: 1rem; overflow-x: auto; white-space: pre-wrap; overflow-wrap: anywhere; font-family: var(--font-mono); font-size: 1.4rem; line-height: 1.5; letter-spacing: 0; word-spacing: 0;
+  background: var(--surface-2); border: 1px solid var(--border); border-radius: var(--r-sm); color: var(--text); }

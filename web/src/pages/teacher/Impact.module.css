@@ -1,0 +1,1 @@
+.hero { margin: 0; font-family: var(--font-head); font-size: clamp(2.6rem, 2rem + 2vw, 3.75rem); font-weight: 700; line-height: 1.05; letter-spacing: -.03em; color: var(--primary-ink); }

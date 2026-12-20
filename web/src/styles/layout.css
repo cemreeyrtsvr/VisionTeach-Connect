@@ -1,0 +1,86 @@
+/* App frame. ≤1023px: sticky top bar + fixed bottom menu. ≥1024px: full-height side bar (brand, menu, account). */
+.shell { min-height: 100dvh; --appbar-h: 64px; }
+.shell.has-nav { padding-bottom: calc(var(--nav-h) + env(safe-area-inset-bottom)); }
+/* Keyboard focus never scrolls under the sticky top bar or the fixed bottom menu (WCAG 2.4.11). */
+html { scroll-padding-top: calc(64px + var(--s2)); }
+@media (max-width: 1023px) { html:has(.shell.has-nav) { scroll-padding-bottom: calc(var(--nav-h) + env(safe-area-inset-bottom) + var(--s2)); } }
+
+.appbar {
+  position: sticky; top: 0; z-index: 20; isolation: isolate; display: flex; align-items: center; gap: var(--s3);
+  height: var(--appbar-h); padding: var(--s2) max(var(--s4), env(safe-area-inset-right)) var(--s2) max(var(--s4), env(safe-area-inset-left));
+  border-bottom: 1px solid var(--border);
+}
+/* Blur lives on a pseudo element: backdrop-filter on the header itself would trap the fixed bottom menu inside it. */
+.appbar::before { content: ""; position: absolute; inset: 0; z-index: -1; background: color-mix(in srgb, var(--surface) 92%, transparent); backdrop-filter: blur(10px); }
+.brand { display: inline-flex; align-items: center; gap: var(--s3); min-height: var(--target); font-family: var(--font-head); font-weight: 700; color: var(--text); text-decoration: none; font-size: 1.05rem; letter-spacing: -.01em; border-radius: var(--r-sm); }
+.brand-mark { width: 36px; height: 36px; border-radius: 10px; box-shadow: var(--shadow-sm); }
+@media (max-width: 420px) { .brand-name { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); } }
+.appbar-end { margin-left: auto; display: flex; align-items: center; gap: var(--s2); min-width: 0; }
+.who {
+  display: inline-flex; align-items: center; gap: var(--s2); min-height: 40px; max-width: 60vw; padding: var(--s1) var(--s4);
+  font: inherit; font-size: .92rem; font-weight: 700; color: var(--text); background: var(--surface-2);
+  border: 1px solid var(--border); border-radius: var(--r-pill); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.voice-nav { flex: none; }
+/* Narrow top bar: mic icon only; the name stays for screen readers. */
+@media (max-width: 1023px) {
+  .voice-nav { padding-inline: var(--s3); }
+  .voice-nav .voice-nav-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+}
+.who-btn { cursor: pointer; min-height: var(--target); }
+.who-btn:hover { border-color: var(--primary); background: var(--primary-soft); }
+.who-btn[data-focus-visible] { outline: var(--focus-ring); outline-offset: var(--focus-offset); }
+.who svg.lucide { margin-left: auto; color: var(--text-2); }
+
+main { display: block; width: 100%; max-width: var(--content-max); margin: 0 auto; padding: var(--s5) var(--s4) var(--s7); }
+
+.nav {
+  position: fixed; inset: auto 0 0 0; z-index: 30; display: flex; justify-content: space-around; gap: 2px;
+  padding: 6px max(6px, env(safe-area-inset-right)) calc(6px + env(safe-area-inset-bottom)) max(6px, env(safe-area-inset-left));
+  background: var(--surface); border-top: 1px solid var(--border); box-shadow: 0 -4px 16px rgb(40 35 20 / .06);
+}
+.nav a {
+  position: relative; flex: 1 1 0; max-width: 7.5rem; min-width: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
+  min-height: 58px; padding: 4px 2px; border-radius: var(--r-sm); color: var(--text-2); text-decoration: none;
+  font-size: .74rem; font-weight: 700; text-align: center; line-height: 1.15; letter-spacing: 0; word-spacing: 0;
+  transition: background-color .15s, color .15s;
+}
+.nav a svg.lucide { width: 24px; height: 24px; }
+.nav a:hover { color: var(--primary-ink); background: var(--surface-2); }
+.nav a[aria-current=page] { color: var(--primary-ink); background: var(--primary-soft); }
+.nav a span { overflow-wrap: anywhere; }
+@media (min-width: 640px) { .nav a { font-size: .84rem; } }
+
+@media (min-width: 768px) {
+  main { padding: var(--s6) var(--s5) var(--s7); }
+}
+
+@media (min-width: 1024px) {
+  .shell.has-nav { padding-bottom: 0; padding-left: var(--side-w); }
+  .shell.has-nav .appbar {
+    position: fixed; inset: 0 auto 0 0; width: var(--side-w); height: auto; flex-direction: column; align-items: stretch; gap: var(--s2);
+    padding: var(--s5) var(--s4) var(--s4); border-bottom: 0; border-right: 1px solid var(--border); background: var(--surface-3);
+  }
+  .shell.has-nav .appbar::before { display: none; }
+  .shell.has-nav .brand { padding: 0 var(--s2); margin-bottom: var(--s4); font-size: 1rem; white-space: nowrap; letter-spacing: 0; word-spacing: 0; }
+  .shell.has-nav .brand-mark { width: 40px; height: 40px; border-radius: 12px; }
+  .shell.has-nav .nav {
+    position: static; flex: 1 1 auto; flex-direction: column; justify-content: flex-start; gap: var(--s1);
+    padding: var(--s4) 0 0; overflow-y: auto; background: none; border-top: 1px solid var(--border); box-shadow: none;
+  }
+  .shell.has-nav .nav a {
+    flex: none; max-width: none; flex-direction: row; justify-content: flex-start; gap: var(--s3); min-height: var(--target);
+    padding: var(--s3) var(--s3) var(--s3) var(--s4); font-size: 1rem; text-align: left;
+  }
+  .shell.has-nav .nav a svg.lucide { width: 22px; height: 22px; }
+  /* Current page: tinted row + a bar on the left (shape, not only colour). */
+  .shell.has-nav .nav a[aria-current=page] { background: var(--surface); box-shadow: var(--shadow); color: var(--primary-ink); }
+  .shell.has-nav .nav a[aria-current=page]::before { content: ""; position: absolute; left: 0; top: 22%; bottom: 22%; width: 4px; border-radius: var(--r-pill); background: var(--primary); }
+  .shell.has-nav .nav a[aria-current=page] svg.lucide { color: var(--primary); }
+  .shell.has-nav .appbar-end { flex-direction: column; align-items: stretch; margin: 0; padding-top: var(--s4); border-top: 1px solid var(--border); }
+  .shell.has-nav .voice-nav { justify-content: flex-start; min-height: 56px; }
+  .shell.has-nav .who { width: 100%; max-width: none; min-height: 56px; padding: var(--s2) var(--s4); border-radius: var(--r-sm); background: var(--surface); font-size: 1rem; box-shadow: var(--shadow-sm); }
+  main { padding: var(--s6) var(--s6) var(--s7); }
+  .shell:not(.has-nav) .appbar { padding-inline: var(--s6); }
+}
+@media (min-width: 1440px) { main { padding-inline: var(--s7); } }

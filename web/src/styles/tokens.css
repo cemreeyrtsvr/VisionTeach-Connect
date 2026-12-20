@@ -1,0 +1,112 @@
+/* Design tokens. WCAG 2.2 AA: text ≥ 4.5:1, control borders and focus ≥ 3:1, touch targets ≥ 48px.
+   Calm, dyslexia-friendly default: warm off-white background, dark grey (never pure black) text. */
+:root {
+  --font: "Atkinson Hyperlegible", Verdana, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-head: "Lexend", "Atkinson Hyperlegible", Verdana, sans-serif; /* headings and big numbers */
+  --font-mono: ui-monospace, "Cascadia Mono", Consolas, monospace;
+  --size: 17px;
+  --lh: 1.6;
+  --tracking: 0;
+  --word: 0;
+
+  --bg: #f3f1ea;             /* warm, never pure white */
+  --surface: #fffdf8;
+  --surface-2: #f1eee5;      /* sunken: table heads, tab rails, chat window */
+  --surface-3: #faf8f2;      /* side bar, hover rows */
+  --border: #e2ddcf;
+  --border-strong: #d3ccb9;
+  --field: #77715f;          /* input borders, 3:1+ on surface */
+  --text: #25272e;           /* dark grey, not black */
+  --text-2: #545966;
+
+  --primary: #2847ad;
+  --primary-hover: #1f3a91;
+  --primary-soft: #e7ecf9;
+  --primary-ink: #1c3378;
+  --on-primary: #fffdf8;     /* off-white, not pure white */
+  --accent: #e9a23b;         /* decorative only (shapes, bars); never text */
+  --accent-soft: #fcefd6;
+  --ok: #1d6f3b;   --ok-soft: #e5f3e9;
+  --warn: #855400; --warn-soft: #fbf0d4;
+  --bad: #b02a1e;  --bad-soft: #fbe9e6;
+
+  --focus: #1c3378;          /* focus ring colour */
+  --focus-offset: 3px;
+  --hl: #fde68a;             /* read-aloud word highlight */
+
+  --r-lg: 24px; --r: 18px; --r-sm: 12px; --r-pill: 999px;
+  --shadow-sm: 0 1px 2px rgb(40 35 20 / .06);
+  --shadow: 0 1px 2px rgb(40 35 20 / .05), 0 4px 14px rgb(40 35 20 / .06);
+  --shadow-lg: 0 2px 4px rgb(40 35 20 / .05), 0 14px 36px rgb(40 35 20 / .10);
+  --target: 48px;            /* minimum touch target */
+  --target-lg: 60px;
+  --nav-h: 72px;
+  --side-w: 272px;
+  --space: 1rem;
+  /* 4/8 px rhythm (rem so it grows with the text size setting) */
+  --s1: .25rem; --s2: .5rem; --s3: .75rem; --s4: 1rem; --s5: 1.5rem; --s6: 2rem; --s7: 3rem; --s8: 4rem;
+  --content-max: 78rem;      /* main column on wide screens */
+  --form-max: 40rem;         /* a form column never gets wider than this */
+  --measure: 70ch;           /* comfortable line length */
+  color-scheme: light;
+}
+
+/* Composite tokens live on body: they must resolve after body[data-bg] has swapped the colours they use. */
+body {
+  --focus-ring: 3px solid var(--focus);
+  --hero: linear-gradient(120deg, var(--primary-soft) 0%, color-mix(in srgb, var(--primary-soft) 55%, var(--accent-soft)) 100%);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not(:has(body[data-bg])) {
+    --bg: #14171f; --surface: #1b1f2a; --surface-2: #232838; --border: #353c50; --field: #8b93a8;
+    --text: #e9ecf2; --text-2: #b4bbca;
+    --surface-3: #171b24; --border-strong: #46506a;
+    --primary: #9db7ff; --primary-hover: #bccfff; --primary-soft: #222c47; --primary-ink: #cfdcff; --on-primary: #10131a;
+    --ok: #7fdca2; --ok-soft: #14301f; --warn: #f5cd62; --warn-soft: #352a0e; --bad: #ffaba0; --bad-soft: #3d1b18;
+    --accent: #d99a3a; --accent-soft: #3a2e18;
+    --focus: #ffd34d; --hl: #6b5a10; color-scheme: dark;
+    --shadow-sm: none; --shadow: 0 1px 2px rgb(0 0 0 / .3); --shadow-lg: 0 10px 30px rgb(0 0 0 / .35);
+  }
+}
+
+/* ---------- easy-reading mode (dyslexia), set by SessionProvider on <body data-mode="easy" …> ---------- */
+body[data-mode=easy] { --lh: 1.85; --tracking: .03em; --word: .14em; --text: #1f2433; --text-2: #454f63; }
+/* The reader's font choice applies to headings too. */
+body[data-font=atkinson] { --font: "Atkinson Hyperlegible", Verdana, sans-serif; --font-head: var(--font); }
+body[data-font=lexend] { --font: "Lexend", Verdana, sans-serif; --font-head: var(--font); }
+body[data-font=verdana] { --font: Verdana, Tahoma, sans-serif; --font-head: var(--font); }
+/* Text size lives on <html> so rem-based spacing and headings scale with it. */
+:root:has(body[data-size=m]) { --size: 18px; }
+:root:has(body[data-size=l]) { --size: 20px; }
+:root:has(body[data-size=xl]) { --size: 24px; }
+body[data-bg=cream] { --bg: #f8f1df; --surface: #fffdf6; --surface-2: #f4ebd5; --surface-3: #fcf7ea; --border: #e5dcc4; --border-strong: #d6caa9; }
+body[data-bg=blue] { --bg: #e3edf8; --surface: #f7fbff; --surface-2: #dae7f5; --surface-3: #eef4fb; --border: #c9d9ea; --border-strong: #b3c7dd; }
+body[data-bg=yellow] { --bg: #fcf6cf; --surface: #fffeef; --surface-2: #f5edbb; --surface-3: #fdf9dc; --border: #e6dca2; --border-strong: #d6c97f; }
+body[data-bg=dark] {
+  --bg: #161616; --surface: #1f1f1f; --surface-2: #282828; --surface-3: #1a1a1a; --border: #3d3d3d; --border-strong: #4d4d4d; --field: #9a9a9a; --text: #ededed; --text-2: #c4c4c4;
+  --primary: #a3bdff; --primary-hover: #c3d4ff; --primary-soft: #25304c; --primary-ink: #d5e1ff; --on-primary: #111;
+  --ok: #82e0a8; --ok-soft: #173322; --warn: #f5cd62; --warn-soft: #3a300f; --bad: #ffaba0; --bad-soft: #3d1a1a;
+  --accent: #d99a3a; --accent-soft: #3a2e18;
+  --focus: #ffd34d; --hl: #6b5a10; color-scheme: dark;
+  --shadow-sm: none; --shadow: 0 1px 2px rgb(0 0 0 / .3); --shadow-lg: 0 10px 30px rgb(0 0 0 / .35);
+}
+
+@media (prefers-contrast: more) {
+  :root { --border: #6b6657; --border-strong: #4f4b40; --field: #3d3a31; --text: #111318; --text-2: #262a33; --shadow-sm: none; --shadow: none; --shadow-lg: none; }
+  body { --hero: var(--surface); }
+  .card, .list, .stat, .choice, .page-head, .table-wrap { border-width: 2px; }
+}
+
+/* Windows high contrast: the browser repaints with system colours. Tokens follow, so every authored colour is a system
+   colour too (-webkit-text-fill-color and contrast checkers otherwise keep the theme's values). --primary stays: it is
+   both a fill and a link colour, and a system colour as a fill would not be repainted. */
+@media (forced-colors: active) {
+  body, body[data-bg], body[data-mode] {
+    --bg: Canvas; --surface: Canvas; --surface-2: Canvas; --surface-3: Canvas;
+    --primary-soft: Canvas; --accent-soft: Canvas; --ok-soft: Canvas; --warn-soft: Canvas; --bad-soft: Canvas;
+    --text: CanvasText; --text-2: CanvasText; --primary-ink: CanvasText; --on-primary: CanvasText;
+    --ok: CanvasText; --warn: CanvasText; --bad: CanvasText;
+    --border: CanvasText; --border-strong: CanvasText; --field: CanvasText; --focus: Highlight;
+  }
+}

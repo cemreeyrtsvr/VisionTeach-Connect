@@ -1,0 +1,15 @@
+services:
+  app:
+    build: .
+    ports:
+      - "${PORT:-3000}:3000"
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      SMS_DEMO: ${SMS_DEMO:-1} # hackathon demosu: kod ekranda gösterilir; canlıda 0
+    volumes:
+      - data:/data
+    restart: unless-stopped
+volumes:
+  data:

@@ -1,0 +1,14 @@
+.word { font-family: var(--font-mono); font-size: 2rem; font-weight: 700; letter-spacing: .35em; text-align: center; margin: .5rem 0 1rem; overflow-wrap: anywhere; }
+.cell { display: grid; grid-template-columns: repeat(2, var(--dot)); grid-template-rows: repeat(3, var(--dot)); grid-auto-flow: column; gap: 1rem 1.5rem; justify-content: center; margin: 1rem 0 1.25rem; --dot: 72px; }
+/* Shape, not colour, tells pressed from free: a filled disc with a thick ring versus an open ring. */
+.dot { font: inherit; font-weight: 700; font-size: 1.5rem; width: var(--dot); height: var(--dot); border-radius: 50%; display: grid; place-items: center; cursor: pointer;
+  background: var(--surface); color: var(--text); border: 3px dashed var(--field); touch-action: manipulation; }
+.dot[aria-pressed="true"] { background: var(--primary); color: var(--on-primary); border: 6px double var(--on-primary); outline: 3px solid var(--primary); }
+.dot:hover { border-color: var(--primary); }
+.keys { margin: 0; color: var(--text-2); font-size: .92rem; }
+.win { text-align: center; }
+.win .word { font-size: 2.4rem; }
+.cellRow { display: flex; flex-wrap: wrap; gap: .75rem; justify-content: center; }
+.braille { font-size: 2.2rem; letter-spacing: .15em; }
+@media (forced-colors: active) { .dot[aria-pressed="true"] { forced-color-adjust: none; background: Highlight; color: HighlightText; } }
+@media (max-width: 360px) { .cell { --dot: 64px; gap: .75rem 1rem; } }

@@ -1,0 +1,17 @@
+{
+  "name": "visionteach-connect",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node server/index.js",
+    "test": "node --test \"server/**/*.test.js\""
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "*",
+    "@simplewebauthn/server": "^14.2.1",
+    "express": "^5.1.0",
+    "qrcode": "^1.5.4",
+    "web-push": "^4.0.0"
+  }
+}

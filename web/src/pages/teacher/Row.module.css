@@ -1,0 +1,2 @@
+/* Status pills under a list row's text (a row's right side is too narrow on a 320px phone). */
+.pills { display: flex; flex-wrap: wrap; gap: .4rem; margin-top: .35rem; }
